@@ -80,6 +80,7 @@ nav a {
   letter-spacing: 0.1em;
   color: var(--text-muted);
   margin: 0 0 0.25rem;
+  text-transform: uppercase;
 }
 .webhero h1
 {
