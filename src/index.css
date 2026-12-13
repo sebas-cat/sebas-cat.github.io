@@ -1,41 +1,59 @@
-@font-face {
-font-family:'Neue Montreal';
-src: url('./assets/fonts/PPNeueMontreal-Regular.woff2') format('woff2');
-font-weight: 400;
-font-style: normal;
-font-display: swap;
-}
+/* ---------- Fonts ---------- */
 
 @font-face {
-  font-family:'Neue Montreal';
-  src: url('./assets/fonts/PPNeueMontreal-Extrabold.woff2') format('woff2');
-  font-weight: 800;
+  font-family: 'Neue Montreal';
+  src: url('./assets/fonts/PPNeueMontreal-Regular.woff2') format('woff2');
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
-
 }
 
 @font-face {
-  font-family:'Neue Montreal';
+  font-family: 'Neue Montreal';
   src: url('./assets/fonts/PPNeueMontreal-Semibold.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Neue Montreal';
+  src: url('./assets/fonts/PPNeueMontreal-Extrabold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Tokens ---------- */
 
 :root {
+  /* Color */
   --text: black;
-  --text-muted: #6b6b6b; 
-  --bg: white;
-  --border: #e0e0e0;
-  --gutter: clamp(1rem, 5vw, 3rem);
+  --text-muted: #6b6b6b;
+  --bg: #f4f4f2;
+  --border: #d4d4d0;
+  --text-inverse-muted: #a3a3a3; /* muted text on the dark contact block */
+  --border-inverse: #3d3d3d;
 
-
+  /* Type */
   --sans: 'Neue Montreal', system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
+  --step--1: 0.75rem;                                /* labels, HUD */
+  --step-0: 1rem;                                    /* body */
+  --step-1: clamp(1.125rem, 1rem + 0.4vw, 1.375rem); /* item titles */
+  --step-2: clamp(1.25rem, 1rem + 1.25vw, 2rem);     /* contact links */
 
-  font: 18px/145% var(--sans);
+  /* Space */
+  --gutter: clamp(1rem, 5vw, 3rem);
+  --space-block: clamp(1.25rem, 1rem + 1vw, 2rem);    /* between blocks in a section */
+  --space-section: clamp(2.5rem, 1.5rem + 3vw, 4.5rem); /* above and below each section */
+  --nav-h: 5.5rem;
+
+  font-family: var(--sans);
+  font-size: 18px;
+  /* Unitless, so each element scales it by its own font size.
+     A percentage is computed once here and inherited as a fixed px value. */
+  line-height: 1.45;
   color-scheme: light;
   background: var(--bg);
   color: var(--text);
@@ -44,17 +62,59 @@ font-display: swap;
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* rem in media queries is the browser default (16px), not the 18px above: 40rem = 640px. */
+@media (min-width: 40rem) {
+  :root { --nav-h: 4rem; }
+}
+
+html {
+  scroll-padding-top: var(--nav-h);
+}
+
 body {
   margin: 0;
-  padding: 0;
   min-height: 100vh;
   min-height: 100dvh;
 }
-h1,
-h2,
+
+/* ---------- Base typography ---------- */
+
+/* 600 for every heading below the hero. Without this, h3 asks for 700,
+   which we don't ship, and the browser falls back to the 800 file. */
+h3,
 nav a {
   font-weight: 600;
 }
+
+h3 {
+  font-size: var(--step-1);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+/* Small mono labels carry the hierarchy (section titles, group titles, metadata);
+   size is saved for content. */
+.label,
+.hud {
+  font-family: var(--mono);
+  font-size: var(--step--1);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+main a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- Motion ---------- */
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -72,134 +132,7 @@ nav a {
     clip-path: inset(0);
     transform: translateY(0);
   }
-}
 
-.hud {
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  color: var(--text-muted);
-  margin: 0 0 0.25rem;
-  text-transform: uppercase;
-}
-.webhero h1
-{
- font-size: clamp(2.5rem, 8vw, 6rem);
- font-weight: 800;
- line-height: 0.95;
- letter-spacing: -0.03em;
- margin: 0;
-
-}
-
-.webhero h1 span{
-  display:block
-}
-
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  padding: 1rem var(--gutter);
-  background: rgba(250, 250, 250, 0.7);
-  backdrop-filter: blur(12px);
-}
-nav ul{
-  display: flex;
-  gap: 2rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  flex-wrap: wrap;
-  gap: 0.25rem clamp(0.75rem, 3.5vw, 2rem);
-
-}
-
-nav a{
-  color: var(--text);
-  text-decoration: none;
-}
-
-nav a:hover,
-nav a:focus-visible{
-  text-decoration: underline;
-}
-
-html {
-  scroll-padding-top: 4rem;
-}
-
-main{
-
-padding: 0 var(--gutter);
-}
-
-article a {
-  color: var(--text);
-  text-decoration: underline;
-  text-underline-offset: 0.2rem;
-}
-main a{
-  color: var(--text);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
- 
-}
-
-root {
-  --nav-h: 4rem;
-}
-
-.hero {
-  
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto 1fr auto;
-  grid-template-areas:
-    'tl tr'
-    'main main'
-    'bl br';
-  padding-block: 1.5rem;
-}
-hero-main {
-  grid-area: main;
-  align-self: center;
-  text-align: center;
-}
-
-.hero-main p {
-  margin: 1.5rem auto 0;
-  max-width: 36ch;
-  
-}
-.hero h1 {
-  text-align: center;
-   font-size: clamp(2rem, 6vw, 4.5rem);
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.03em;
-  margin: 0;
-}
-.hero .hud { margin: 0; }
-.hero-tl { grid-area: tl; }
-.hero-tr { grid-area: tr; justify-self: end; text-align: right; }
-.hero-main { grid-area: main; align-self: center; }
-.hero-bl { grid-area: bl; align-self: end; }
-.hero-br { grid-area: br; align-self: end; justify-self: end; text-align: right; }
-
-
-.hero h1 span { display: block; }
-
-.hero-main { text-align: center; }
-:root { --nav-h: 5.5rem; }
-
-@media (min-width: 40rem) {
-  :root { --nav-h: 4rem; }
-}
-
-html { scroll-padding-top: var(--nav-h); }
-
-@media (prefers-reduced-motion: no-preference) {
   @keyframes wipe-in {
     from {
       clip-path: inset(0 0 100% 0);
@@ -217,7 +150,7 @@ html { scroll-padding-top: var(--nav-h); }
   }
 
   .hero-main {
-    animation: wipe-in 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: wipe-in 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .hero .hud {
@@ -225,19 +158,273 @@ html { scroll-padding-top: var(--nav-h); }
   }
 }
 
-.projects { display: grid; gap: 2.5rem; }
+/* ---------- Nav ---------- */
 
-.projects article {
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 1rem var(--gutter);
+  background: rgba(244, 244, 242, 0.7); /* --bg at 70% */
+  backdrop-filter: blur(12px);
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem clamp(0.75rem, 3.5vw, 2rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  text-decoration: underline;
+}
+
+/* ---------- Page grid ---------- */
+
+/* Phones: one column. Desktop: three equal columns. Everything spans the full
+   width except the short sections marked .section--third, which sit side by side. */
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--gutter);
+  padding-inline: var(--gutter);
+}
+
+main > * {
+  grid-column: 1 / -1;
+}
+
+/* 56rem = 896px (media-query rem is 16px). */
+@media (min-width: 56rem) {
+  main {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  main > .section--third {
+    grid-column: auto;
+  }
+}
+
+/* ---------- Hero ---------- */
+
+/* A dark card that fills the first screen under the nav.
+   Labels in the top corners, the name centered, SCROLL at the bottom. */
+.hero {
+  box-sizing: border-box;                  /* padding counts inside min-height */
+  min-height: calc(100vh - var(--nav-h) - var(--gutter));
+  min-height: calc(100svh - var(--nav-h) - var(--gutter)); /* svh: ignores mobile toolbars */
+  margin-top: calc(var(--gutter) / 2);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    'tl tr'
+    'main main'
+    'scroll scroll';
+  row-gap: 2rem;
+  padding: clamp(1.75rem, 1rem + 3vw, 3.5rem) clamp(1.75rem, 1rem + 4vw, 4.5rem);
+  background: var(--text);
+  color: var(--bg);
+}
+
+.hero .hud { color: var(--text-inverse-muted); }
+
+.hero-tl { grid-area: tl; }
+.hero-tr { grid-area: tr; justify-self: end; text-align: right; }
+
+.hero-main {
+  grid-area: main;
+  align-self: center;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Uppercase, centered, sized from the viewport width. Measured: "SEBASTIAN" is
+   ~5.4x its font size wide, so 12vw stays inside the card's padding from
+   320px to 1920px. The 2rem floor must stay low enough not to override 12vw at 320px. */
+.hero h1 {
+  font-size: clamp(2rem, 12vw, 11rem);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.hero h1 > span { display: block; }
+
+.hero-tagline {
+  margin: 1.75rem 0 0;
+  max-width: 44ch;
+  font-size: clamp(1.125rem, 0.9rem + 1vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.hero .hero-prompt {
+  margin-top: 1rem;
+  color: var(--bg);
+}
+
+.hero-scroll {
+  grid-area: scroll;
+  justify-self: center;
+  text-align: center;
+}
+
+/* Phones: the two top labels are too long to share a row, so they stack on the left. */
+@media (max-width: 39.99rem) {
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas: 'tl' 'tr' 'main' 'scroll';
+    row-gap: 0.25rem;
+  }
+
+  .hero-tr { justify-self: start; text-align: left; }
+  .hero-main { padding-block: 2rem; }
+}
+
+/* ---------- Sections ---------- */
+
+/* Flex column + gap instead of margins: spacing stays predictable (no margin collapse). */
+main > section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-block);
+  padding-block: var(--space-section);
+  border-top: 1px solid var(--border);
+}
+
+main section p { max-width: 60ch; }
+
+main section article,
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.block { gap: 1rem; }
+
+main section article > * { margin: 0; }
+
+/* Plain stacked list (languages). */
+.stack-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 1.125rem;
+}
+
+/* ---------- Projects ---------- */
+
+.projects {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.projects article {
   gap: 0.5rem;
   border-top: 1px solid var(--border);
   padding-top: 1rem;
 }
-.projects article > * { margin: 0; }
-.projects article p { max-width: 60ch; }
 
 @media (min-width: 48rem) {
-  .projects { grid-template-columns: 3fr 2fr; column-gap: 3rem; }
-  .projects > :first-child { grid-row: span 2; }
+  .projects {
+    grid-template-columns: 3fr 2fr;
+    column-gap: 3rem;
+  }
+
+  .projects > :first-child {
+    grid-row: span 2;
+  }
+}
+
+/* ---------- Credentials: ruled rows ---------- */
+
+.spec {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-block: 1px solid var(--text);
+}
+
+.spec li {
+  display: grid;
+  gap: 0.125rem;
+  padding-block: 0.875rem;
+}
+
+.spec li + li {
+  border-top: 1px solid var(--border);
+}
+
+.spec-name {
+  font-size: var(--step-1);
+  line-height: 1.25;
+}
+
+.spec .hud { align-self: center; }
+
+@media (min-width: 48rem) {
+  .spec li {
+    grid-template-columns: 6fr 3fr 3fr;
+    column-gap: var(--gutter);
+    align-items: baseline;
+  }
+}
+
+/* ---------- Contact: dark closing block ---------- */
+
+/* Bleeds to the screen edges by cancelling main's side padding. */
+.section--inverse {
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  padding-block: calc(var(--space-section) * 1.5) calc(var(--space-section) * 2);
+  border-top: 0;
+  background: var(--text);
+  color: var(--bg);
+}
+
+.section--inverse .label {
+  color: var(--text-inverse-muted);
+}
+
+.link-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 44rem;
+}
+
+.link-rows a {
+  display: block;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--border-inverse);
+  color: var(--bg);
+  font-size: var(--step-2);
+  line-height: 1.2;
+  text-decoration: none;
+  overflow-wrap: anywhere; /* the email is one long word on phones */
+}
+
+.link-rows a:hover,
+.link-rows a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }

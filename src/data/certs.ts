@@ -14,7 +14,7 @@ export const certs: Certs[] = [
     name: 'Microsoft Certified: Azure Fundamentals',
     issuer: 'Microsoft',
     kind: 'certification',
-    date: 'September 6, 2026',
+    date: '6 September 2026',
     url: 'https://learn.microsoft.com/en-us/users/sebastianvargascarvajal-9115/credentials/ae8538085eac3bca',
 },
 {
@@ -47,6 +47,7 @@ export const certs: Certs[] = [
     issuer: 'Oracle',
     kind: 'certification',
     date: '31 October 2025',
+    url: 'https://catalog-education.oracle.com/ords/certview/sharebadge?id=35D1694267F1F6534355B6DAD5099AC1681600E06723EC0BE80B92F01A8BEF04',
   },
    {
     id: 'snowflake-sql',
