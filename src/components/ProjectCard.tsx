@@ -19,6 +19,8 @@ const ProjectCard = ({project, index}: ProjectCardProps) => {
 
                 {project.summary && <p>{project.summary}</p>}
 
+                {project.stack && <p className="hud">{project.stack.join(' / ')}</p>}
+
                 {!project.summary && project.status === 'in-progress' &&(<p>Write-up in progress.</p>
             )}
                 {project.repoUrl && (

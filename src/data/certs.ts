@@ -47,7 +47,6 @@ export const certs: Certs[] = [
     issuer: 'Oracle',
     kind: 'certification',
     date: '31 October 2025',
-    url: 'https://catalog-education.oracle.com/ords/certview/sharebadge?id=5E76C47FE103AA6820BDAACB09E7134048ACD31B592603BD1A10134DD42B35C5',
   },
    {
     id: 'snowflake-sql',

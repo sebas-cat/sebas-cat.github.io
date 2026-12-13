@@ -54,10 +54,15 @@ const App = () => {
             
             </section>
 
-              <section id="projects"><h2>Projects</h2>
-              {projects.map((project, index) => (
-                <ProjectCard key={project.id} project={project} index={index}/>
-              ))}</section>
+        <section id="projects">
+          <h2>Projects</h2>
+          <div className="projects">
+            {projects.map((project, index) => (
+              <ProjectCard key={project.id} project={project} index={index} />
+            ))}
+          </div>
+        </section>
+
                 <section id="certs"><h2>Certifications</h2>
                 <CertsGroup
                 title="Certifications"
