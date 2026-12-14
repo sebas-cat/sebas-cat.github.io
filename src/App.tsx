@@ -37,7 +37,6 @@ const App = () => {
       <main>
         <WebHero />
 
-        {/* The three short sections share one row on desktop (section--third). */}
         <Section id="about" title="About" index={1} className="section--third">
           <div className="block">
             <h3 className="label">Languages</h3>

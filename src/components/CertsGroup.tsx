@@ -6,8 +6,6 @@ interface CertsGroupProps {
   items: Certs[]
 }
 
-// Ruled rows: name / issuer / date. On desktop the three line up as columns,
-// on phones they stack. No header row needed: each value reads on its own.
 const CertsGroup = ({ title, items }: CertsGroupProps) => {
   const { ref, inView } = View<HTMLDivElement>()
   return (

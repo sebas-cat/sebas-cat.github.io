@@ -1,6 +1,3 @@
-// Components are PascalCase: React treats a lowercase JSX tag as a plain HTML element.
-// The hero is a framed dark card. All text is the same as before, rearranged:
-// the old tagline is split into a sans line and a mono "prompt" line.
 const WebHero = () => {
   return (
     <header className="hero">

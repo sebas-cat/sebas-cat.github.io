@@ -7,7 +7,6 @@ export interface Project {
     status: 'in-progress' | 'completed'
 }
 
-// The first project is the featured one: the grid in index.css targets it with :first-child.
 export const projects: Project[] = [
 {
     id: "university-assistant",
@@ -27,6 +26,9 @@ export const projects: Project[] = [
 {
     id: "electoral-sql",
     title: "Electoral SQL Database",
+    summary: 'A normalized SQL Server database built from Costa Rica\'s public voter roll: 3,764,647 records from the TSE, the national election authority. T-SQL cleans the raw files and splits them into five linked tables, so "which voters in Cartago have a phone on file?" is one SELECT on a view instead of a six-table join. An older college project, restored in 2026.',
+    stack: ['SQL Server', 'T-SQL'],
+    repoUrl: 'https://github.com/sebas-cat/SQL-Costa-Rica-Electoral-dataset',
     status: "completed",
 },
 ]
