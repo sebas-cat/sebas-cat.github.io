@@ -36,7 +36,7 @@ Design rules the CSS follows:
 | Certifications and courses | `src/data/certs.ts`. `kind` puts each entry in the right list. |
 | Hero | `src/components/webHero.tsx` |
 | About, Education and Contact | `src/App.tsx` |
-| Page title and link preview | `index.html` and `public/og-image.png` (1200 × 630) |
+| Page title and link preview | `index.html` and `public/og-image-v2.png` (1200 × 630) |
 
 ## 3. Every push is checked before it goes live
 
