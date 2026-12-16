@@ -1,12 +1,12 @@
 import type { Experience } from "../data/experience"
-import {View} from '../hooks/view'
+import { useInView } from '../hooks/useInView'
 
 interface ExperienceItemProps{
     experience : Experience
 }
 
 export const ExperienceItem = ({experience}: ExperienceItemProps) => {
-    const {ref, inView} = View<HTMLDivElement>()
+    const {ref, inView} = useInView<HTMLDivElement>()
     return (
         <div ref={ref} data-reveal data-inview={inView}>
             <article>

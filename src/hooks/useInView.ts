@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 
-export const View = <T extends Element>() => {
+export const useInView = <T extends Element>() => {
     const ref = useRef<T>(null)
-    const [inView, setView] = useState(false)
+    const [inView, setInView] = useState(false)
 
     useEffect(() => {
         const element =ref.current
@@ -11,7 +11,7 @@ export const View = <T extends Element>() => {
         const observer = new IntersectionObserver(
            ([entry]) => {
             if (entry.isIntersecting){ 
-            setView(true)
+            setInView(true)
             observer.disconnect()
             }
         },

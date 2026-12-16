@@ -1,5 +1,5 @@
 import type { Certs } from '../data/certs'
-import { View } from '../hooks/view'
+import { useInView } from '../hooks/useInView'
 
 interface CertsGroupProps {
   title: string
@@ -7,7 +7,7 @@ interface CertsGroupProps {
 }
 
 const CertsGroup = ({ title, items }: CertsGroupProps) => {
-  const { ref, inView } = View<HTMLDivElement>()
+  const { ref, inView } = useInView<HTMLDivElement>()
   return (
     <div ref={ref} data-reveal data-inview={inView}>
       <div className="block">
