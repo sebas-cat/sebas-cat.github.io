@@ -53,6 +53,7 @@ const App = () => {
           <article>
             <h3>Computer Science</h3>
             <p>ULACIT</p>
+            <p>Honors degree</p>
             <p className='hud'>Graduation / December 2026</p>
           </article>
         </Section>

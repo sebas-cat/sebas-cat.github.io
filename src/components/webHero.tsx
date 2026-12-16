@@ -11,7 +11,7 @@ const WebHero = () => {
         </h1>
         <p className="hero-tagline">Software development, cloud infrastructure and AI.</p>
         <p className="hud hero-prompt">
-          <span aria-hidden="true">&gt;</span> Computer Science student
+          <span aria-hidden="true">&gt;</span> Computer Science graduate
         </p>
       </div>
 
