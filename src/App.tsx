@@ -37,7 +37,7 @@ const App = () => {
       <main>
         <WebHero />
 
-        <Section id="about" title="About" index={1} className="section--third">
+        <Section id="about" title="About" index={1} className="section--about">
           <p>
             I graduated from Saint Anthony High School and then from ULACIT, where I earned my
             Computer Science degree with honors. I have one year of experience in engineering and
@@ -63,7 +63,7 @@ const App = () => {
           </article>
         </Section>
 
-        <Section id="experience" title="Experience" index={3} className="section--third">
+        <Section id="experience" title="Experience" index={3} className="section--two-thirds">
           {experience.map((item) => (
             <ExperienceItem key={item.id} experience={item} />
           ))}

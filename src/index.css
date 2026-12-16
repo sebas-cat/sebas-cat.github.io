@@ -194,6 +194,39 @@ main > * {
   main > .section--third {
     grid-column: auto;
   }
+
+  main > .section--about,
+  main > .section--two-thirds {
+    display: grid;
+    column-gap: var(--gutter);
+    row-gap: var(--space-block);
+    align-content: start;
+    align-items: start;
+  }
+
+  main > .section--about {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  main > .section--two-thirds {
+    grid-column: span 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .section--about > h2,
+  .section--two-thirds > h2 {
+    grid-column: 1 / -1;
+  }
+
+  .section--about > p {
+    grid-column: span 2;
+  }
+}
+
+.section--about > p {
+  margin: 0;
+  font-size: var(--step-1);
+  line-height: 1.35;
 }
 
 .hero {
