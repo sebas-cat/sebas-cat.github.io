@@ -38,6 +38,11 @@ const App = () => {
         <WebHero />
 
         <Section id="about" title="About" index={1} className="section--third">
+          <p>
+            I graduated from Saint Anthony High School and then from ULACIT, where I earned my
+            Computer Science degree with honors. I have one year of experience in engineering and
+            IT, and right now I'm learning Mandarin.
+          </p>
           <div className="block">
             <h3 className="label">Languages</h3>
             <ul className="stack-list">
