@@ -61,4 +61,10 @@ export const certs: Certs[] = [
     issuer: 'Kaggle',
     kind: 'course',
   },
+  {
+    id: 'ucr-linux-admin',
+    name: 'GNU/Linux Server Administration',
+    issuer: 'UCR',
+    kind: 'course',
+  },
 ]
