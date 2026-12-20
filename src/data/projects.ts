@@ -21,7 +21,7 @@ export const projects: Project[] = [
     id: "cybernova",
     title: "CyberNova",
     summary: 'A desktop app that encrypts and decrypts files with Fernet, signs and verifies messages with RSA-2048 (PSS, SHA-256), and logs each action with a UTC timestamp. Users and admins get separate windows: the audit page exports the log to CSV, and the admin panel can edit or clear it.',
-    stack: ['Python', 'PyQt6', 'cryptography'],
+    stack: ['Python', 'PyQt6', 'cryptography', 'Docker', 'FastApi'],
     repoUrl: 'https://github.com/sebas-cat/Cryptography-tool---CYBERNOVA',
     status: "in-progress",
 },
